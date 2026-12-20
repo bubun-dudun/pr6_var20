@@ -1,16 +1,41 @@
 import numpy as np
 
+
+def print_main_menu():
+    print("\nГлавное меню:")
+    print("1. Ввод размера массива")
+    print("2. Создание массива")
+    print("3. Просмотр созданного массива")
+    print("4. Выполнение функций")
+    print("5. Выход")
+
+
+
+def print_creation_menu():
+    print("Создание массива:")
+    print("1. Вручную")
+    print("2. Автоматически")
+    print("3. Назад")
+
+
+
+def print_functions_menu():
+    print("\nФункции варианта 20:")
+    print("a. Сумма элементов с обоими нечетными индексами (4)")
+    print("b. Суммы элементов каждого столбца и строки (6)")
+    print("c. Главная и побочная диагонали (7)")
+    print("d. Номера строк с элементом 10 (16)")
+    print("e. Удалить столбец с максимальным элементом (27)")
+    print("f. Назад")
+
+
+
 def main():
     rows, columns = 0, 0
     matrix = None
 
     while True:
-        print("\nГлавное меню:")
-        print("1. Ввод размера массива")
-        print("2. Создание массива")
-        print("3. Просмотр созданного массива")
-        print("4. Выполнение функций")
-        print("5. Выход")
+        print_main_menu()
         choice = input("Выберите пункт: ")
 
         if choice == "1":
@@ -30,10 +55,7 @@ def main():
             if rows == 0 or columns == 0:
                 print("Сначала введите размер массива.")
                 continue
-            print("Создание массива:")
-            print("1. Вручную")
-            print("2. Автоматически")
-            print("3. Назад")
+            print_creation_menu()
             creation_choice = input("Выберите: ")
             if creation_choice == "1":
                 matrix = np.zeros((rows, columns), dtype=int)
@@ -66,13 +88,7 @@ def main():
                 print("Сначала создайте массив.")
                 continue
             while True:
-                print("\nФункции варианта 20:")
-                print("a. Сумма элементов с обоими нечетными индексами (4)")
-                print("b. Суммы элементов каждого столбца и строки (6)")
-                print("c. Главная и побочная диагонали (7)")
-                print("d. Номера строк с элементом 10 (16)")
-                print("e. Удалить столбец с максимальным элементом (27)")
-                print("f. Назад")
+                print_functions_menu()
                 function_choice = input("Выберите функцию: ").lower()
                 if function_choice == "a":
                     show_odd_index_sum(matrix)
@@ -96,6 +112,7 @@ def main():
         else:
             print("Неверный пункт.")
 
+
 def show_odd_index_sum(matrix):
     # Сумма элементов с обоими нечетными индексами (индексация с 0)
     total = 0
@@ -105,11 +122,13 @@ def show_odd_index_sum(matrix):
                 total += matrix[i, j]
     print(f"Сумма элементов с обоими нечетными индексами: {total}")
 
+
 def show_row_and_column_sums(matrix):
     row_sums = np.sum(matrix, axis=1)
     col_sums = np.sum(matrix, axis=0)
     print("Суммы по строкам:", row_sums)
     print("Суммы по столбцам:", col_sums)
+
 
 def show_diagonals(matrix):
     rows, columns = matrix.shape
@@ -117,6 +136,7 @@ def show_diagonals(matrix):
     side_diagonal = [matrix[i, columns - 1 - i] for i in range(min(rows, columns))]
     print("Главная диагональ:", main_diagonal)
     print("Побочная диагональ:", side_diagonal)
+
 
 def show_rows_with_ten(matrix):
     rows_with_10 = []
@@ -128,6 +148,7 @@ def show_rows_with_ten(matrix):
     else:
         print("Нет строк с элементом 10.")
 
+
 def remove_max_column(matrix):
     max_value = np.max(matrix)
     # Найти первый столбец с максимальным элементом
@@ -138,6 +159,6 @@ def remove_max_column(matrix):
             return new_matrix
     return matrix
 
+
 if __name__ == "__main__":
     main()
-# Additional comments for functions
