@@ -75,15 +75,15 @@ def main():
                 print("f. Назад")
                 fchoice = input("Выберите функцию: ").lower()
                 if fchoice == "a":
-                    func4(arr)
+                    show_odd_index_sum(arr)
                 elif fchoice == "b":
-                    func6(arr)
+                    show_row_and_column_sums(arr)
                 elif fchoice == "c":
-                    func7(arr)
+                    show_diagonals(arr)
                 elif fchoice == "d":
-                    func16(arr)
+                    show_rows_with_ten(arr)
                 elif fchoice == "e":
-                    arr = func27(arr)
+                    arr = remove_max_column(arr)
                     print("Массив обновлен.")
                 elif fchoice == "f":
                     break
@@ -96,7 +96,7 @@ def main():
         else:
             print("Неверный пункт.")
 
-def func4(arr):
+def show_odd_index_sum(arr):
     # Сумма элементов с обоими нечетными индексами (индексация с 0)
     total = 0
     for i in range(arr.shape[0]):
@@ -105,20 +105,20 @@ def func4(arr):
                 total += arr[i, j]
     print(f"Сумма элементов с обоими нечетными индексами: {total}")
 
-def func6(arr):
+def show_row_and_column_sums(arr):
     row_sums = np.sum(arr, axis=1)
     col_sums = np.sum(arr, axis=0)
     print("Суммы по строкам:", row_sums)
     print("Суммы по столбцам:", col_sums)
 
-def func7(arr):
+def show_diagonals(arr):
     n, m = arr.shape
     main_diag = [arr[i, i] for i in range(min(n, m))]
     side_diag = [arr[i, m - 1 - i] for i in range(min(n, m))]
     print("Главная диагональ:", main_diag)
     print("Побочная диагональ:", side_diag)
 
-def func16(arr):
+def show_rows_with_ten(arr):
     rows_with_10 = []
     for i in range(arr.shape[0]):
         if 10 in arr[i]:
@@ -128,7 +128,7 @@ def func16(arr):
     else:
         print("Нет строк с элементом 10.")
 
-def func27(arr):
+def remove_max_column(arr):
     max_val = np.max(arr)
     # Найти первый столбец с максимальным элементом
     for j in range(arr.shape[1]):
